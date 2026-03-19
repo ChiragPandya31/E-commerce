@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── DESIGN TOKENS ────────────────────────────────────────── */
+:root {
+  --primary: #2563eb;
+  --primary-dark: #1e40af;
+  --accent: #f59e0b; /* amber-500 equivalent */
+  --success: #059669; /* emerald-600 equivalent */
+  --danger: #dc2626;
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0; /* border-slate-200 equivalent */
+  --shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --radius: 12px;
+}
+
+/* ─── BASE ────────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-main);
+  font-family: "Inter", "DM Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+/* ─── COMPONENT UTILITIES ─────────────────────────────────── */
+@layer components {
+  /* --- Buttons --- */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl
+           bg-blue-600 text-white font-semibold text-sm
+           hover:bg-blue-700 active:scale-[0.98]
+           transition-all duration-200 shadow-sm;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl
+           border-2 border-blue-600 text-blue-600 font-semibold text-sm
+           hover:bg-blue-50 active:scale-[0.98]
+           transition-all duration-200;
+  }
+
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl
+           bg-amber-500 text-white font-semibold text-sm
+           hover:bg-amber-600 active:scale-[0.98]
+           transition-all duration-200 shadow-sm;
+  }
+
+  .btn-disabled {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl
+           bg-slate-200 text-slate-400 font-semibold text-sm
+           cursor-not-allowed;
+  }
+
+  /* --- Cards --- */
+  .card {
+    @apply bg-white rounded-xl border border-slate-200 shadow-sm;
+  }
+
+  .card-hover {
+    @apply bg-white rounded-xl border border-slate-200 shadow-sm
+           hover:shadow-md hover:-translate-y-0.5 transition-all duration-200;
+  }
+
+  /* --- Badges --- */
+  .badge-sale {
+    @apply inline-flex items-center text-[11px] font-bold uppercase tracking-wide
+           bg-rose-500 text-white px-2 py-0.5 rounded-md;
+  }
+
+  .badge-low-stock {
+    @apply inline-flex items-center text-[11px] font-bold uppercase tracking-wide
+           bg-amber-400 text-amber-900 px-2 py-0.5 rounded-md;
+  }
+
+  .badge-out-stock {
+    @apply inline-flex items-center text-[11px] font-bold uppercase tracking-wide
+           bg-red-100 text-red-600 px-2 py-0.5 rounded-md;
+  }
+
+  .badge-discount {
+    @apply inline-flex items-center text-[11px] font-bold
+           bg-green-100 text-green-700 px-2 py-0.5 rounded-md;
+  }
+
+  /* --- Section container --- */
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6;
+  }
+
+  /* --- Input field --- */
+  .input-field {
+    @apply w-full border border-slate-200 bg-white rounded-xl px-4 py-3 text-sm
+           outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500
+           transition-all duration-200 placeholder:text-slate-400;
+  }
+
+  /* --- Section heading --- */
+  .section-heading {
+    @apply text-xl font-bold text-slate-900 tracking-tight;
+  }
+}
+
+/* ─── SKELETON ANIMATION ─────────────────────────────────── */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+/* ─── SLIDE-IN TOAST ANIMATION ──────────────────────────── */
+@keyframes slide-in-right {
+  from {
+    transform: translateX(110%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.animate-slide-in {
+  animation: slide-in-right 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ─── SCROLL HIDE SCROLLBAR ─────────────────────────────── */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ─── ACCORDION CONTENT ──────────────────────────────────── */
+.accordion-content {
+  transition:
+    max-height 0.3s ease,
+    opacity 0.3s ease;
+}
+
+/* ─── HOVER IMAGE SCALE ─────────────────────────────────── */
+.img-hover-zoom img {
+  transition: transform 0.4s ease;
+}
+.img-hover-zoom:hover img {
+  transform: scale(1.06);
+}

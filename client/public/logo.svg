@@ -1,0 +1,15 @@
+<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" fill="none">
+  
+  <!-- Soft background circle -->
+  <circle cx="60" cy="60" r="54" fill="#F3F6FB"></circle>
+
+  <!-- Shopping bag body -->
+  <rect x="32" y="42" width="56" height="48" rx="12" stroke="#2563EB" stroke-width="3" fill="white"></rect>
+
+  <!-- Bag handle -->
+  <path d="M45 42C45 30 75 30 75 42" stroke="#2563EB" stroke-width="3" stroke-linecap="round"></path>
+
+  <!-- Minimal check/spark -->
+  <path d="M50 65L58 73L72 58" stroke="#0EA5E9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+
+</svg>
