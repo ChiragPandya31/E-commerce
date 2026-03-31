@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Eye, X } from "lucide-react";
 
-const BASE = `${import.meta.env.VITE_API_URL}/api/products`/api";
+const BASE = `${import.meta.env.VITE_API_URL}/api/products/api`;
 
 const ITEMS_PER_PAGE = 10;
 const STATUS_OPTIONS = [

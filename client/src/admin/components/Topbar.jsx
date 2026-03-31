@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Search, LogOut, ChevronDown } from "lucide-react";
 import Modal from "./Modal";
 
-const BASE = `${import.meta.env.VITE_API_URL}/api/products`/api";
+const BASE = `${import.meta.env.VITE_API_URL}/api/products/api`;
 
 const Topbar = () => {
   const navigate = useNavigate();
