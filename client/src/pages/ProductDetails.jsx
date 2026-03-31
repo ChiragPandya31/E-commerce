@@ -28,7 +28,7 @@ import { useAuth } from "../context/AuthContext";
 import LoginPromptModal from "../components/ui/LoginPromptModal";
 import { getWishlist, toggleWishlist } from "../services/wishlist.service";
 
-const API = "http://localhost:5000/api";
+const API = "${import.meta.env.VITE_API_URL}/api";
 
 /*
    STAR RATING — react-icons */

@@ -33,7 +33,7 @@ const PRODUCT_COLUMNS = [
 const resolveImage = (p) => {
   if (p.imageUrl && p.imageUrl.startsWith("http")) return p.imageUrl;
   if (p.image && p.image.startsWith("http")) return p.image;
-  if (p.image) return `http://localhost:5000${p.image}`;
+  if (p.image) return `${import.meta.env.VITE_API_URL}${p.image}`;
   return null;
 };
 
@@ -149,7 +149,7 @@ export default function Products() {
       p.images.forEach((img) => {
         const url = img.startsWith("http")
           ? img
-          : `http://localhost:5000${img}`;
+          : `${import.meta.env.VITE_API_URL}${img}`;
         preloaded.push(url);
       });
     }
@@ -158,7 +158,7 @@ export default function Products() {
       preloaded.push(
         p.image.startsWith("http")
           ? p.image
-          : `http://localhost:5000${p.image}`,
+          : `${import.meta.env.VITE_API_URL}${p.image}`,
       );
     }
     setImageUrls([...preloaded, ""]); // always end with empty slot
@@ -203,7 +203,7 @@ export default function Products() {
     fd.append("specifications", JSON.stringify(filledS));
 
     await fetch(
-      `http://localhost:5000/api/products${editing ? `/${editing._id}` : ""}`,
+      `${import.meta.env.VITE_API_URL}/api/products${editing ? `/${editing._id}` : ""}`,
       { method: editing ? "PUT" : "POST", body: fd },
     );
     reset();
@@ -858,9 +858,12 @@ export default function Products() {
         message={`Delete "${toDelete?.name}" permanently?`}
         onCancel={() => setConfirmOpen(false)}
         onConfirm={async () => {
-          await fetch(`http://localhost:5000/api/products/${toDelete._id}`, {
-            method: "DELETE",
-          });
+          await fetch(
+            `${import.meta.env.VITE_API_URL}/api/products/${toDelete._id}`,
+            {
+              method: "DELETE",
+            },
+          );
           setConfirmOpen(false);
           load();
         }}

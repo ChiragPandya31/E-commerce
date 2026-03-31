@@ -1,4 +1,4 @@
-const BASE = "http://localhost:5000/api";
+const BASE = "${import.meta.env.VITE_API_URL}/api";
 
 export const adminApi = {
   getCategories: () => fetch(`${BASE}/categories`).then((r) => r.json()),
@@ -20,14 +20,12 @@ export const adminApi = {
   getProducts: () => fetch(`${BASE}/products`).then((r) => r.json()),
 
   // ADMIN ORDERS
-getOrders: () =>
-  fetch(`${BASE}/admin/orders`).then((r) => r.json()),
+  getOrders: () => fetch(`${BASE}/admin/orders`).then((r) => r.json()),
 
-updateOrderStatus: (id, status) =>
-  fetch(`${BASE}/admin/orders/${id}/status`, {
-    method: "PUT",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ status }),
-  }).then((r) => r.json()),
-
+  updateOrderStatus: (id, status) =>
+    fetch(`${BASE}/admin/orders/${id}/status`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status }),
+    }).then((r) => r.json()),
 };

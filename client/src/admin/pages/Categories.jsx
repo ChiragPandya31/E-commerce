@@ -8,7 +8,7 @@ const ITEMS_PER_PAGE = 5;
 
 const resolveImage = (c) => {
   if (c.imageUrl && c.imageUrl.startsWith("http")) return c.imageUrl;
-  if (c.image) return `http://localhost:5000${c.image}`;
+  if (c.image) return `${import.meta.env.VITE_API_URL}${c.image}`;
   return null;
 };
 
@@ -96,7 +96,7 @@ export default function Categories() {
     if (file) fd.append("image", file);
 
     await fetch(
-      `http://localhost:5000/api/categories${editing ? `/${editing._id}` : ""}`,
+      `${import.meta.env.VITE_API_URL}/api/categories${editing ? `/${editing._id}` : ""}`,
       { method: editing ? "PUT" : "POST", body: fd },
     );
 
@@ -386,9 +386,12 @@ export default function Categories() {
         message={`Delete "${toDelete?.name}" permanently?`}
         onCancel={() => setConfirmOpen(false)}
         onConfirm={async () => {
-          await fetch(`http://localhost:5000/api/categories/${toDelete._id}`, {
-            method: "DELETE",
-          });
+          await fetch(
+            `${import.meta.env.VITE_API_URL}/api/categories/${toDelete._id}`,
+            {
+              method: "DELETE",
+            },
+          );
           setConfirmOpen(false);
           load();
         }}

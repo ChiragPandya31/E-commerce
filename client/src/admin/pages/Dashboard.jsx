@@ -14,7 +14,7 @@ import {
   Loader2,
 } from "lucide-react";
 
-const API = "http://localhost:5000/api/admin";
+const API = "${import.meta.env.VITE_API_URL}/api/admin";
 
 const Dashboard = () => {
   const [stats, setStats] = useState({ pCount: 0, cCount: 0, revenue: 0 });
@@ -32,7 +32,7 @@ const Dashboard = () => {
         const [products, categories, ordersRes] = await Promise.all([
           adminApi.getProducts(),
           adminApi.getCategories(),
-          fetch("http://localhost:5000/api/admin/orders", {
+          fetch("${import.meta.env.VITE_API_URL}/api/admin/orders", {
             headers: {
               Authorization: `Bearer ${localStorage.getItem("adminToken")}`,
             },

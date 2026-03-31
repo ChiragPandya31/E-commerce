@@ -75,7 +75,7 @@ export default function TrackOrder() {
 
     try {
       const res = await fetch(
-        `http://localhost:5000/api/orders/track/${encodeURIComponent(code)}`,
+        `${import.meta.env.VITE_API_URL}/api/orders/track/${encodeURIComponent(code)}`,
       );
       const data = await res.json();
 

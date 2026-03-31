@@ -39,7 +39,7 @@ export default function ProductReviews({ productId }) {
     try {
       setLoading(true);
       const { data } = await axios.get(
-        `http://localhost:5000/api/reviews/product/${productId}`,
+        `${import.meta.env.VITE_API_URL}/api/reviews/product/${productId}`,
       );
       setReviews(data);
     } catch (err) {
@@ -53,7 +53,7 @@ export default function ProductReviews({ productId }) {
     if (!isAuthenticated) return;
     try {
       const { data } = await axios.get(
-        `http://localhost:5000/api/reviews/me/${productId}`,
+        `${import.meta.env.VITE_API_URL}/api/reviews/me/${productId}`,
         {
           headers: { Authorization: `Bearer ${token}` },
         },
@@ -76,7 +76,7 @@ export default function ProductReviews({ productId }) {
     try {
       setSubmitting(true);
       const { data } = await axios.post(
-        `http://localhost:5000/api/reviews/${productId}`,
+        `${import.meta.env.VITE_API_URL}/api/reviews/${productId}`,
         { rating, comment },
         { headers: { Authorization: `Bearer ${token}` } },
       );
