@@ -14,7 +14,7 @@ import {
   Loader2,
 } from "lucide-react";
 
-const API = "${import.meta.env.VITE_API_URL}/api/admin";
+const API = `${import.meta.env.VITE_API_URL}/api/products/api/admin`;
 
 const Dashboard = () => {
   const [stats, setStats] = useState({ pCount: 0, cCount: 0, revenue: 0 });
@@ -32,11 +32,14 @@ const Dashboard = () => {
         const [products, categories, ordersRes] = await Promise.all([
           adminApi.getProducts(),
           adminApi.getCategories(),
-          fetch("${import.meta.env.VITE_API_URL}/api/admin/orders", {
-            headers: {
-              Authorization: `Bearer ${localStorage.getItem("adminToken")}`,
+          fetch(
+            `${import.meta.env.VITE_API_URL}/api/products/api/admin/orders`,
+            {
+              headers: {
+                Authorization: `Bearer ${localStorage.getItem("adminToken")}`,
+              },
             },
-          }).then((r) => r.json()),
+          ).then((r) => r.json()),
         ]);
 
         // Dynamic Revenue Calculation: Sum of all order totals
